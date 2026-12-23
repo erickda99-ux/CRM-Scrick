@@ -41,7 +41,7 @@ export default async function ProductosPage() {
             Ingredientes y paquetes producidos
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <AjustarStockButton productos={typedProductos} />
           {!sinDatos && (
             <ExportButton
@@ -80,7 +80,7 @@ export default async function ProductosPage() {
         <>
           {/* Paquetes producidos */}
           <Card>
-            <CardContent className="p-6">
+            <CardContent className="sm:px-6 sm:py-2">
               <div className="mb-4 flex items-center justify-between">
                 <h2 className="flex items-center gap-2 text-lg font-semibold">
                   <Package className="size-5 text-muted-foreground" />
@@ -110,7 +110,7 @@ export default async function ProductosPage() {
 
           {/* Ingredientes */}
           <Card>
-            <CardContent className="p-6">
+            <CardContent className="sm:px-6 sm:py-2">
               <div className="mb-4 flex items-center justify-between">
                 <h2 className="flex items-center gap-2 text-lg font-semibold">
                   <Wheat className="size-5 text-muted-foreground" />

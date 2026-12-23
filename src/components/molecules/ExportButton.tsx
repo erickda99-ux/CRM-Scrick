@@ -1,6 +1,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
+import { Download } from 'lucide-react';
 import * as XLSX from 'xlsx';
 
 interface Column {
@@ -64,7 +65,7 @@ export function ExportButton({
       onClick={handleExport}
       className="border-scrick-charcoal/20 text-scrick-charcoal hover:bg-scrick-salmon/10"
     >
-      <span className="mr-1.5">📥</span>
+      <Download className="size-4" />
       {label}
     </Button>
   );

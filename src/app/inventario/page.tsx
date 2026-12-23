@@ -48,7 +48,7 @@ export default async function InventarioPage() {
 
       {/* Galletas en stock */}
       <Card>
-        <CardContent className="p-6">
+        <CardContent className="sm:px-6 sm:py-2">
           <h2 className="mb-4 flex items-center gap-2 text-lg font-semibold">
             <CookingPot className="size-5 text-muted-foreground" />
             Productos en Stock
@@ -87,7 +87,7 @@ export default async function InventarioPage() {
 
       {/* Historial de producción */}
       <Card>
-        <CardContent className="p-6">
+        <CardContent className="sm:px-6 sm:py-2">
           <h2 className="mb-4 flex items-center gap-2 text-lg font-semibold">
             <CookingPot className="size-5 text-muted-foreground" />
             Historial de Producción

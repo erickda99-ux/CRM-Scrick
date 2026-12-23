@@ -14,9 +14,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { VentaEstadoBadge } from "@/components/molecules/VentaEstadoBadge";
 import { DeleteVentaDialog } from "@/components/organisms/DeleteVentaDialog";
-import { formatCurrency } from "@/lib/format";
+import { formatCurrency, parseFecha } from "@/lib/format";
 import type { Venta } from "@/lib/types/ventas";
 import { Eye, Pencil, Trash2 } from "lucide-react";
+
+/** Ventas que se muestran de entrada y que agrega cada "Ver más". */
+const POR_PAGINA = 25;
 
 interface VentaTableProps {
   ventas: Venta[];
@@ -24,6 +27,7 @@ interface VentaTableProps {
 
 export function VentaTable({ ventas }: VentaTableProps) {
   const [busqueda, setBusqueda] = useState("");
+  const [limite, setLimite] = useState(POR_PAGINA);
   const [deleteDialog, setDeleteDialog] = useState<{
     open: boolean;
     id: string;
@@ -38,6 +42,8 @@ export function VentaTable({ ventas }: VentaTableProps) {
         .includes(busqueda.trim().toLowerCase())
   );
 
+  const visibles = filtered.slice(0, limite);
+
   function handleDeleteClick(venta: Venta) {
     const label = `Venta #${venta.id.slice(0, 8)}`;
     setDeleteDialog({ open: true, id: venta.id, label });
@@ -48,7 +54,7 @@ export function VentaTable({ ventas }: VentaTableProps) {
       year: "numeric",
       month: "short",
       day: "numeric",
-    }).format(new Date(dateStr));
+    }).format(parseFecha(dateStr));
   }
 
   function notaLegible(nota: string | null): string | null {
@@ -76,19 +82,25 @@ export function VentaTable({ ventas }: VentaTableProps) {
               <TableHead className="hidden sm:table-cell">Fecha</TableHead>
               <TableHead className="hidden sm:table-cell">Estado</TableHead>
               <TableHead className="text-right">Monto Total</TableHead>
-              <TableHead className="text-right">Acciones</TableHead>
+              <TableHead className="text-right">
+                <span className="max-sm:sr-only">Acciones</span>
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {filtered.map((venta) => (
+            {visibles.map((venta) => (
               <TableRow key={venta.id}>
-                <TableCell className="min-w-0 font-medium">
+                <TableCell className="min-w-0 font-medium whitespace-normal">
                   <Link
                     href={`/ventas/${venta.id}`}
                     className="hover:text-primary transition-colors"
                   >
                     {venta.clientes?.nombre ?? "Cliente desconocido"}
                   </Link>
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs font-normal text-muted-foreground sm:hidden">
+                    <span>{formatDate(venta.fecha)}</span>
+                    <VentaEstadoBadge estado={venta.estado} />
+                  </div>
                   {notaLegible(venta.notas) && (
                     <p
                       className="mt-0.5 max-w-[320px] truncate text-xs font-normal text-muted-foreground"
@@ -112,7 +124,7 @@ export function VentaTable({ ventas }: VentaTableProps) {
                     <Button
                       variant="ghost"
                       size="icon-sm"
-                      className="max-sm:size-11"
+                      className="max-sm:hidden"
                       render={<Link href={`/ventas/${venta.id}`} />}
                     >
                       <Eye className="size-4" />
@@ -153,6 +165,19 @@ export function VentaTable({ ventas }: VentaTableProps) {
           </TableBody>
         </Table>
       </div>
+      {filtered.length > visibles.length && (
+        <div className="mt-4 flex flex-col items-center gap-2">
+          <Button
+            variant="outline"
+            onClick={() => setLimite((actual) => actual + POR_PAGINA)}
+          >
+            Ver más ventas
+          </Button>
+          <p className="text-xs text-muted-foreground">
+            Mostrando {visibles.length} de {filtered.length}
+          </p>
+        </div>
+      )}
 
       <DeleteVentaDialog
         ventaId={deleteDialog.id}

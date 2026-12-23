@@ -14,7 +14,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen">
       {/* Desktop sidebar */}
-      <Sidebar className="hidden md:flex w-64" />
+      <Sidebar className="hidden md:sticky md:top-0 md:flex md:h-dvh w-64 shrink-0" />
 
       {/* Mobile sheet */}
       <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
@@ -24,11 +24,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </Sheet>
 
       {/* Main content */}
-      <main className="flex-1 overflow-auto p-4 sm:p-6">
-        {/* Mobile hamburger */}
+      <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
+        {/* Barra superior en celular: siempre a mano */}
         <button
           type="button"
-          className="mb-4 flex items-center gap-2 text-sm font-medium text-muted-foreground md:hidden"
+          className="sticky top-0 z-40 -mx-4 -mt-4 mb-4 flex h-12 w-[calc(100%+2rem)] items-center gap-2 bg-scrick-charcoal px-4 text-sm font-medium text-scrick-latte sm:-mx-6 sm:-mt-6 sm:w-[calc(100%+3rem)] sm:px-6 md:hidden"
           onClick={() => setSheetOpen(true)}
         >
           <Menu className="size-5" />

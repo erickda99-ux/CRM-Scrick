@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { ESTADOS } from '@/lib/validations/ventas';
 import { RECETAS } from '@/lib/recetas';
-import { formatCurrency } from '@/lib/format';
+import { formatCurrency, hoyEnCostaRica } from '@/lib/format';
 import type { Cliente } from '@/lib/types/clientes';
 import type { Producto } from '@/lib/types/productos';
 import type {
@@ -214,7 +214,7 @@ export function VentaForm({
                 defaultValue={
                   venta?.fecha
                     ? venta.fecha.slice(0, 10)
-                    : new Date().toISOString().slice(0, 10)
+                    : hoyEnCostaRica()
                 }
                 aria-invalid={!!state?.errors?.fecha}
                 required
@@ -223,16 +223,16 @@ export function VentaForm({
             </div>
 
             {/* Estado */}
-            <fieldset>
+            <fieldset className="min-w-0">
               <legend className="text-sm leading-none font-medium mb-2">
                 Estado <span className="text-destructive">*</span>
               </legend>
-              <div className="flex gap-4">
+              <div className="flex flex-wrap gap-2 sm:gap-4">
                 {ESTADOS.map((estado) => (
                   <label
                     key={estado}
                     className={cn(
-                      'flex cursor-pointer items-center gap-2 rounded-lg border px-4 py-2 text-sm transition-colors',
+                      'flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors sm:px-4',
                       'has-data-[checked]:border-primary has-data-[checked]:bg-primary/5',
                       'hover:bg-muted'
                     )}

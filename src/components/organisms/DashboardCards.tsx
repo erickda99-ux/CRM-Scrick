@@ -12,7 +12,7 @@ interface DashboardCardsProps {
 }
 
 function formatNumber(value: number) {
-  return new Intl.NumberFormat('es-MX').format(value);
+  return new Intl.NumberFormat('es-CR').format(value);
 }
 
 export function DashboardCards({

@@ -176,7 +176,7 @@ export default async function FinanzasPage({ searchParams }: FinanzasPageProps) 
             Resumen de ingresos, egresos y balance
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <FiltroMes basePath="/finanzas" mes={mesVal} />
           {typedGastos.length > 0 && (
             <ExportButton
