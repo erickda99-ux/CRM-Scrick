@@ -86,7 +86,6 @@ export function PromediosSection({ data, precioPromedio }: PromediosSectionProps
           <>
             <div className="grid gap-4">
               <div className="min-w-0 overflow-hidden rounded-xl bg-green-50 p-5 ring-1 ring-green-200">
-                <span className="text-2xl">💰</span>
                 <p className="mt-2 text-lg font-bold tabular-nums sm:text-2xl text-green-700 break-all">
                   {formatCurrency(promedios.ingresoPromedioMensual)}
                 </p>
@@ -95,7 +94,6 @@ export function PromediosSection({ data, precioPromedio }: PromediosSectionProps
                 </p>
               </div>
               <div className="min-w-0 overflow-hidden rounded-xl bg-purple-50 p-5 ring-1 ring-purple-200">
-                <span className="text-2xl">📦</span>
                 <p className="mt-2 text-lg font-bold tabular-nums sm:text-2xl text-[#2F3031] break-all">
                   {formatearUnidades.format(
                     promedios.unidadesPromedioMensuales ?? 0
