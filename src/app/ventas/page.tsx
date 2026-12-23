@@ -58,7 +58,7 @@ export default async function VentasPage({ searchParams }: VentasPageProps) {
             Gestiona las ventas realizadas
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <FiltroMes basePath="/ventas" mes={mesVal} />
           {typedVentas.length > 0 && (
             <ExportButton

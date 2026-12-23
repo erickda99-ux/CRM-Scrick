@@ -5,7 +5,7 @@ import type { PuntoGastoMes } from '@/lib/gastos-resumen';
 
 const W = 600;
 const H = 164;
-const PAD_X = 10;
+const PAD_X = 18;
 const PAD_TOP = 14;
 const PAD_BOTTOM = 22;
 const baseY = H - PAD_BOTTOM;
@@ -107,11 +107,10 @@ export function GastoPorMesChart({ serie, mesDestacado }: GastoPorMesChartProps)
                     x={pt.x}
                     y={H - 6}
                     textAnchor="middle"
-                    fontSize={10}
                     className={
                       destacado
-                        ? 'fill-foreground font-semibold'
-                        : 'fill-muted-foreground'
+                        ? 'fill-foreground text-[18px] font-semibold sm:text-[10px]'
+                        : 'fill-muted-foreground text-[18px] sm:text-[10px]'
                     }
                   >
                     {pt.etiqueta}

@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import { DeleteGastoDialog } from '@/components/organisms/DeleteGastoDialog';
 import type { Gasto } from '@/lib/types/gastos';
 import { CATEGORIAS } from '@/lib/validations/gastos';
-import { formatCurrency } from '@/lib/format';
+import { formatCurrency, parseFecha } from '@/lib/format';
 import { Eye, Pencil, Trash2 } from 'lucide-react';
 
 interface GastosTableProps {
@@ -26,7 +26,7 @@ function formatDate(dateStr: string) {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
-  }).format(new Date(dateStr));
+  }).format(parseFecha(dateStr));
 }
 
 export function GastosTable({ gastos }: GastosTableProps) {

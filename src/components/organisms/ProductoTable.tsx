@@ -41,13 +41,15 @@ export function ProductoTable({
               {esSeccionIngredientes ? 'Gramos restantes' : 'Stock'}
             </TableHead>
             <TableHead className="hidden sm:table-cell">Costo</TableHead>
-            <TableHead className="text-right">Acciones</TableHead>
+            <TableHead className="text-right">
+              <span className="max-sm:sr-only">Acciones</span>
+            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {productos.map((producto) => (
             <TableRow key={producto.id}>
-              <TableCell className="font-medium">
+              <TableCell className="font-medium whitespace-normal">
                 <Link
                   href={`/productos/${producto.id}`}
                   className="hover:text-primary transition-colors"
@@ -95,7 +97,7 @@ export function ProductoTable({
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                    className="max-sm:size-11"
+                    className="max-sm:hidden"
                     render={<Link href={`/productos/${producto.id}`} />}
                   >
                     <Eye className="size-4" />

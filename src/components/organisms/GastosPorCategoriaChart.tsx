@@ -64,9 +64,9 @@ export function GastosPorCategoriaChart({
                 className="relative size-40 rounded-full"
                 style={{ background: fondo }}
               >
-                <div className="absolute inset-[22%] rounded-full bg-card" />
+                <div className="absolute inset-[18%] rounded-full bg-card" />
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="px-2 text-center text-lg font-bold tabular-nums">
+                  <span className="px-2 text-center text-sm font-bold tabular-nums">
                     {formatCurrency(total)}
                   </span>
                   <span className="text-xs text-muted-foreground">

@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { GastosTable } from '@/components/organisms/GastosTable';
 import type { Gasto } from '@/lib/types/gastos';
-import { formatCurrency } from '@/lib/format';
+import { formatCurrency, parseFecha } from '@/lib/format';
 import { ChevronRight, List, X } from 'lucide-react';
 
 const TOP_N = 5;
@@ -21,7 +21,7 @@ function formatDate(dateStr: string) {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
-  }).format(new Date(dateStr));
+  }).format(parseFecha(dateStr));
 }
 
 /**

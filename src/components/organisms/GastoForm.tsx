@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { hoyEnCostaRica } from '@/lib/format';
 import { CATEGORIAS } from '@/lib/validations/gastos';
 import type { Gasto, GastoActionResult } from '@/lib/types/gastos';
 
@@ -45,7 +46,7 @@ export function GastoForm({ gasto, action }: GastoFormProps) {
     });
   }
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = hoyEnCostaRica();
 
   return (
     <form ref={formRef} onSubmit={handleSubmit} key={gasto?.id ?? 'create'}>

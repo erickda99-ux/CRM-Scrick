@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { League_Gothic, Roboto } from "next/font/google";
+import { League_Gothic, Hanken_Grotesk } from "next/font/google";
 import { Shell } from "@/components/Shell";
 import "./globals.css";
 
@@ -8,9 +8,8 @@ const leagueGothic = League_Gothic({
   subsets: ["latin"],
 });
 
-const roboto = Roboto({
+const hanken = Hanken_Grotesk({
   variable: "--font-sans",
-  weight: ["300", "400", "500", "700"],
   subsets: ["latin"],
 });
 
@@ -27,7 +26,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${leagueGothic.variable} ${roboto.variable} h-full antialiased`}
+      className={`${leagueGothic.variable} ${hanken.variable} h-full antialiased`}
     >
       <body className="min-h-full">
         <Shell>{children}</Shell>

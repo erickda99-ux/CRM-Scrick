@@ -21,7 +21,7 @@ import { Button } from '@/components/ui/button';
 import { VentaEstadoBadge } from '@/components/molecules/VentaEstadoBadge';
 import { DeleteVentaDialog } from '@/components/organisms/DeleteVentaDialog';
 import { DetailRow } from '@/components/molecules/DetailRow';
-import { formatCurrency } from '@/lib/format';
+import { formatCurrency, parseFecha } from '@/lib/format';
 import type { VentaWithDetails } from '@/lib/types/ventas';
 import { ArrowLeft, Pencil, Trash2 } from 'lucide-react';
 
@@ -34,7 +34,7 @@ function formatDate(dateStr: string) {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
-  }).format(new Date(dateStr));
+  }).format(parseFecha(dateStr));
 }
 
 export function VentaDetailCard({ venta }: VentaDetailCardProps) {

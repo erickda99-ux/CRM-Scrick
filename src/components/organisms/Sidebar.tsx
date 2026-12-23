@@ -4,14 +4,23 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { signOut } from '@/actions/auth';
 import { cn } from '@/lib/utils';
+import {
+  CookingPot,
+  LayoutDashboard,
+  LogOut,
+  Package,
+  Receipt,
+  Users,
+  Wallet,
+} from 'lucide-react';
 
 const links = [
-  { href: '/', label: 'Dashboard', icon: '📊' },
-  { href: '/clientes', label: 'Clientes', icon: '👥' },
-  { href: '/productos', label: 'Inventario', icon: '📦' },
-  { href: '/inventario', label: 'Producción', icon: '🏭' },
-  { href: '/ventas', label: 'Ventas', icon: '🧾' },
-  { href: '/finanzas', label: 'Finanzas', icon: '💳' },
+  { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/clientes', label: 'Clientes', icon: Users },
+  { href: '/productos', label: 'Inventario', icon: Package },
+  { href: '/inventario', label: 'Producción', icon: CookingPot },
+  { href: '/ventas', label: 'Ventas', icon: Receipt },
+  { href: '/finanzas', label: 'Finanzas', icon: Wallet },
 ];
 
 export function Sidebar({
@@ -26,12 +35,12 @@ export function Sidebar({
   return (
     <aside
       className={cn(
-        'flex flex-col bg-scrick-charcoal text-scrick-latte',
+        'flex h-full flex-col overflow-y-auto bg-scrick-charcoal text-scrick-latte',
         className
       )}
     >
       {/* Logo */}
-      <div className="flex items-center justify-center px-6 py-6">
+      <div className="flex items-center justify-center px-6 py-4">
         <img
           src="/logo.png"
           alt="Scrick"
@@ -46,18 +55,20 @@ export function Sidebar({
             link.href === '/'
               ? pathname === '/'
               : pathname.startsWith(link.href);
+          const Icon = link.icon;
           return (
             <Link
               key={link.href}
               href={link.href}
               onClick={onClose}
+              aria-current={isActive ? 'page' : undefined}
               className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                 isActive
                   ? 'bg-scrick-salmon text-scrick-charcoal'
-                  : 'text-scrick-latte/70 hover:bg-scrick-charcoal/80 hover:text-scrick-latte'
+                  : 'text-scrick-latte/70 hover:bg-scrick-latte/10 hover:text-scrick-latte'
               }`}
             >
-              <span className="text-base">{link.icon}</span>
+              <Icon className="size-[18px] shrink-0" aria-hidden />
               {link.label}
             </Link>
           );
@@ -69,9 +80,9 @@ export function Sidebar({
         <form action={signOut}>
           <button
             type="submit"
-            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-scrick-latte/50 transition-colors hover:bg-scrick-latte/10 hover:text-scrick-latte"
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-scrick-latte/70 transition-colors hover:bg-scrick-latte/10 hover:text-scrick-latte"
           >
-            <span className="text-base">🚪</span>
+            <LogOut className="size-[18px] shrink-0" aria-hidden />
             Cerrar sesión
           </button>
         </form>

@@ -45,7 +45,9 @@ export function FiltroMes({ basePath, mes }: FiltroMesProps) {
         render={
           <Button variant="outline" size="sm" className="gap-1.5">
             <Calendar className="size-3.5" />
-            {mes && <span className="font-medium">{formatMes(mes)}</span>}
+            <span className="font-medium">
+              {mes ? formatMes(mes) : 'Todos los meses'}
+            </span>
           </Button>
         }
       />
